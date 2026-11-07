@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="momenTUM">
+  <rect width="512" height="512" rx="112" fill="#10233A"/>
+  <path d="M96 336c56-16 92-56 120-112 28 56 64 96 120 112" fill="none" stroke="#C2560B" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="384" cy="160" r="36" fill="#0065BD"/>
+</svg>

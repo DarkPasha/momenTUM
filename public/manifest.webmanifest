@@ -1,0 +1,17 @@
+{
+  "name": "momenTUM",
+  "short_name": "momenTUM",
+  "description": "Small quests that help new TUM students build social connections.",
+  "start_url": "/today",
+  "display": "standalone",
+  "background_color": "#F3F6FA",
+  "theme_color": "#0065BD",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,772 @@
+/* momenTUM design system.
+   Colors, spacing and radii come from the mockup (see CLAUDE.md).
+   Mobile first: the layout is designed for 390px and centered on wider screens. */
+
+:root {
+  /* Brand colors */
+  --blue: #0065bd; /* group quests, primary */
+  --blue-dark: #004f95;
+  --navy: #10233a; /* text, momentum card */
+  --orange: #c2560b; /* solo sidequests, primary action */
+  --orange-dark: #a0470a;
+  --green: #0b6e5b; /* easy badge */
+  --bg: #f3f6fa;
+  --white: #ffffff;
+
+  /* Neutrals derived from the navy, so greys never look dirty */
+  --text: var(--navy);
+  --text-muted: #5b6b80;
+  --border: #e2e8f0;
+
+  /* Shape */
+  --radius-card: 20px;
+  --radius-inner: 16px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --page-width: 390px;
+  --nav-height: 68px;
+  --space: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Visible focus ring for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+/* The app screens live in one centered mobile column. */
+.app-shell {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--space) var(--space) calc(var(--nav-height) + 32px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+
+.screen-header {
+  padding-top: 8px;
+}
+
+.screen-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.screen-header p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ----------------------------------------------------------------- cards */
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  border: 1px solid var(--border);
+}
+
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Momentum card: the only dark surface, so progress stands out. */
+.momentum {
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+}
+
+.momentum-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.momentum-level {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.momentum-xp {
+  font-size: 14px;
+  color: #b9c6d8;
+}
+
+.progress-track {
+  margin-top: 14px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--orange);
+  transition: width 240ms ease-out;
+}
+
+.momentum-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #b9c6d8;
+}
+
+/* ----------------------------------------------------------------- quest */
+
+.quest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quest-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quest-type {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.quest-type.solo {
+  color: var(--orange);
+}
+
+.quest-type.group {
+  color: var(--blue);
+}
+
+.quest-title {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.quest-tip {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.quest-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.quest-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.quest-done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.quest-done.completed {
+  color: var(--green);
+}
+
+.quest-done.skipped,
+.quest-done.swapped {
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------- badges */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.badge.easy {
+  background: var(--green);
+}
+
+.badge.medium {
+  background: var(--orange);
+}
+
+.badge.bold {
+  background: var(--navy);
+}
+
+.badge.xp {
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------- buttons */
+
+.btn {
+  /* 44px minimum touch target. */
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--orange-dark);
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.btn-blue:hover {
+  background: var(--blue-dark);
+}
+
+.btn-quiet {
+  background: var(--white);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-quiet:hover {
+  background: var(--bg);
+}
+
+.btn-grow {
+  flex: 1;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.btn:disabled,
+.btn-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------- filters */
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* ---------------------------------------------------------------- group */
+
+.member-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.member-state {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.member-state.joined {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------- profile */
+
+.detail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.detail dt {
+  color: var(--text-muted);
+}
+
+.detail dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ nav */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav-inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  height: var(--nav-height);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nav-item[aria-current="page"] {
+  color: var(--blue);
+}
+
+.nav-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* -------------------------------------------------------------- landing */
+
+.landing {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.landing h1 {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.landing .tagline {
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+.landing h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.landing ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landing-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.landing-grid {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .landing-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .landing h1 {
+    font-size: 42px;
+  }
+}
+
+.landing-footer {
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+/* ------------------------------------------------------------ auth pages */
+
+/* Sign-in and onboarding use the same centered mobile column, without nav. */
+.auth-page {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 40px var(--space) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+
+.auth-page h1 {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.auth-page .tagline {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field > span,
+.field > legend {
+  color: var(--text-muted);
+  padding: 0;
+}
+
+.field input,
+.field select {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+}
+
+.field input::placeholder {
+  color: var(--locked, #8a97a8);
+}
+
+.field .filter-row {
+  margin-top: 6px;
+}
+
+.form-error {
+  background: #fdecec;
+  border: 1px solid #f3c2c2;
+  color: #8a1f1f;
+  border-radius: var(--radius-inner);
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The code would arrive by email. Until then we show it. */
+.demo-code {
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-inner);
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.demo-code strong {
+  color: var(--navy);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+}
+
+/* The sign-in gate wraps the screen in a div. `display: contents` takes that
+   div out of the layout again, so the cards keep the spacing of .app-main. */
+.gate {
+  display: contents;
+}
+
+.gate[hidden] {
+  display: none;
+}
+
+/* ------------------------------------------------- added for iteration 2 */
+
+/* Tick box with a label next to it: consent, calm mode, buddy. */
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+
+.check input[type="checkbox"] {
+  /* 24px plus the label's line height keeps the touch target at 44px. */
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--blue);
+}
+
+.check .note {
+  display: block;
+}
+
+/* Note on local social norms under a quest tip (persona Ana). */
+.quest-norm {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-inner);
+  background: #eef4fb;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.quest-norm strong {
+  color: var(--blue);
+}
+
+/* Counseling contacts and the existing TUM offers. */
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-phone {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.support-emergency {
+  padding: 12px;
+  border-radius: var(--radius-inner);
+  background: #fdf1e8;
+  color: var(--orange-dark);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* A group member with interests and the report / block actions. */
+.member-column {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-row > span:nth-child(2) {
+  flex: 1;
+}
+
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+/* An <a> that should look exactly like a button (the group chat link). */
+a.btn {
+  text-decoration: none;
+}
