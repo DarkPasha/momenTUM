@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 
 import { INTERESTS } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
@@ -13,9 +14,15 @@ export function InterestPicker({
 }) {
   const { text } = useLang();
 
+  const [showAll, setShowAll] = useState(false);
+  const visibleInterests = showAll
+  ? INTERESTS
+      : INTERESTS.slice(0, 6);
+
   return (
+      <>
     <div className="filter-row">
-      {INTERESTS.map((interest) => (
+      {visibleInterests.map((interest) => (
         <button
           key={interest.id}
           type="button"
@@ -27,5 +34,20 @@ export function InterestPicker({
         </button>
       ))}
     </div>
+
+      <button
+        type="button"
+        onClick={() => setShowAll(!showAll)}
+        aria-expanded={showAll}
+        style={{
+      display: "flex", alignItems: "center", justifyContent : "center", gap : "6px", marginTop : "12px", padding: "8px", width: "100%", background: "transparent", border: "none", cursor: "pointer"
+        }}
+        >
+        {showAll ? "See less" : "See more interests"}
+        <span aria-hidden="true">
+            {showAll ? "^" : "⌄"}
+        </span>
+      </button>
+        </>
   );
 }
