@@ -65,6 +65,28 @@ persistence directory failed"). Do not move it back into `~/Documents`,
 `~/Desktop` or any other synced folder. Git is our backup, not iCloud.
 `start.command` still removes such copies before each start, just in case.
 
+## Putting it online
+
+The site is hosted on the free Hobby plan at Vercel. `main` is the production
+deploy, every other branch gets its own preview URL, and every `git push`
+rebuilds. There is nothing to configure: no environment variables yet, because
+accounts and quest progress still live in the browser.
+
+Setting it up once, in the Vercel dashboard:
+
+1. vercel.com, "Continue with GitHub".
+2. "Add New Project", pick `momenTUM`. The repository can stay private.
+3. "Deploy". Framework, build command and output folder are detected.
+
+Run `npm run build` before you hand the link to anyone: the dev server is more
+forgiving about type errors than the production build, so a page that works on
+localhost can still fail to deploy. The Hobby plan does not allow commercial
+use, which a course project is not.
+
+One thing for the privacy notice: Vercel is a US company and its server logs
+see IP addresses. No answers and no quest data leave the browser, but `/privacy`
+should say that the hosting provider sees the requests.
+
 ## Routes
 
 | Route      | Screen                                                              |
