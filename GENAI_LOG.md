@@ -4,7 +4,7 @@ The course requires us to document where and how generative AI was used.
 
 | Date       | Tool                   | What                                                                                             | How we handled it                                                                                              |
 | ---------- | ---------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| 2026-10-26 | Claude Code (Opus 5)   | First version of the website: Next.js setup, design system in `app/globals.css`, the four screens (`/today`, `/quests`, `/group`, `/profile`), landing page, quest/progress logic in `lib/`, seed quests in `lib/data.ts`, README. | Prompted with our concept (`CLAUDE.md`). We reviewed the generated code, can explain every file, and keep editing it by hand. Quest wording and colors come from our own mockup. |
+| 2026-10-26 | Claude Code (Opus 5)   | First version of the website: Next.js setup, design system in `app/globals.css`, the four screens (`/today`, `/quests`, `/group`, `/profile`), landing page, quest/progress logic in `lib/`, seed quests in `lib/data.ts`, README. | Prompted with our concept. We reviewed the generated code, can explain every file, and keep editing it by hand. Quest wording and colors come from our own mockup. |
 
 | 2026-10-26 | Claude Code (Opus 5)   | Removed the level locks and added the endless quest stream in `lib/quests.ts`, including the sentence templates the new quests are built from. | Our decision to drop the locks. We wrote the brief, reviewed the template wording and tested that the stream keeps refilling. |
 
